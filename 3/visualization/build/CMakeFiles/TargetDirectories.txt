@@ -1,0 +1,5 @@
+/home/cbf/MAI/Sem_5/DISCRAN/KP/3/visualization/build/CMakeFiles/MyQtProject.dir
+/home/cbf/MAI/Sem_5/DISCRAN/KP/3/visualization/build/CMakeFiles/edit_cache.dir
+/home/cbf/MAI/Sem_5/DISCRAN/KP/3/visualization/build/CMakeFiles/rebuild_cache.dir
+/home/cbf/MAI/Sem_5/DISCRAN/KP/3/visualization/build/CMakeFiles/MyQtProject_autogen_timestamp_deps.dir
+/home/cbf/MAI/Sem_5/DISCRAN/KP/3/visualization/build/CMakeFiles/MyQtProject_autogen.dir
