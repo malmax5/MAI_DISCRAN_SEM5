@@ -1,0 +1,112 @@
+\section{Описание алгоритма}
+
+\textbf{Алгоритм} нахождения треугольника с максимальной площадью из заданных отрезков:
+
+\begin{itemize}
+\item \textbf{Сортировка отрезков}:
+\begin{itemize}
+\item Отрезки сортируются в порядке убывания
+\item Это позволяет проверять тройки с наибольшими отрезками вначале
+\end{itemize}
+\item \textbf{Перебор троек}:
+\begin{itemize}
+    \item Перебираются тройки подряд идущих отрезков в отсортированном массиве
+    \item Для каждой тройки проверяется условие треугольника: сумма двух меньших сторон больше наибольшей
+    \item Если условие выполняется, вычисляется площадь по формуле Герона
+    \item Запоминается тройка с максимальной площадью
+\end{itemize}
+
+\item \textbf{Формула Герона}:
+\begin{itemize}
+    \item Полупериметр: $p = \frac{a + b + c}{2}$
+    \item Площадь: $S = \sqrt{p(p-a)(p-b)(p-c)}$
+\end{itemize}
+
+\item \textbf{Вывод результата}:
+\begin{itemize}
+    \item Если ни одна тройка не образовала треугольник, выводится 0
+    \item Иначе выводится площадь с тремя знаками после запятой и отсортированные по возрастанию длины отрезков
+\end{itemize}
+\end{itemize}
+
+\textbf{Преимущества подхода:}
+\begin{itemize}
+\item Эффективное использование сортировки
+\item Линейный перебор после сортировки
+\item Гарантия нахождения треугольника с максимальной площадью
+\end{itemize}
+
+\pagebreak
+
+\section{Исходный код}
+
+\begin{lstlisting}[language=C++]
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <iomanip>
+
+static auto _ = {std::ios::sync_with_stdio(false); std::cin.tie(nullptr); return nullptr;}();
+#pragma GCC optimize("Ofast")
+
+int main()
+{
+std::cout << std::fixed << std::setprecision(3);
+int n;
+std::cin >> n;
+
+std::vector<long long> a(n);
+for (int i = 0; i < n; i++)
+{
+    std::cin >> a[i];
+}
+
+std::sort(a.begin(), a.end(), std::greater<long long>());
+
+double maxArea = -1.0;
+std::vector<long long> bestTrip;
+
+for (int i = 0; i < n - 2; ++i)
+{
+    long long x = a[i], y = a[i + 1], z = a[i + 2];
+
+    if (y + z > x)
+    {
+        double p = (x + y + z) / 2.0;
+        double area = std::sqrt(p * (p - x) * (p - y) * (p - z));
+
+        if (area > maxArea)
+        {
+            maxArea = area;
+            bestTrip = {x, y, z};
+        }
+    }
+}
+
+if (maxArea < 0)
+{
+    std::cout << "0" << "\n";
+}
+else
+{
+    std::sort(bestTrip.begin(), bestTrip.end());
+    std::cout << maxArea << "\n";
+    std::cout << bestTrip[0] << " " << bestTrip[1] << " " << bestTrip[2] << "\n";
+}
+\end{lstlisting}
+
+\pagebreak
+
+\section{Консоль}
+
+\begin{alltt}
+cbf@cbf-Redmi-Book-Pro-15-2023:~/MAI/Sem_5/DISCRAN/Lab8/output$ ./"main"
+4
+1
+2
+3
+5
+0
+\end{alltt}
+\pagebreak
